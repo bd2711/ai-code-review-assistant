@@ -25,7 +25,7 @@ A full-stack Java 17 and Spring Boot 3 application that analyses Java source cod
 | Backend Framework | Spring Boot 3.4.13 (`spring-boot-starter-web`, `spring-boot-starter-validation`) |
 | HTTP Client & JSON | Spring `RestClient`, Jackson |
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
-| AI Integration | Google Gemini REST API (`gemini-3.8-flash`, configurable) |
+| AI Integration | Google Gemini REST API (`gemini-3.5-flash-lite`, configurable) |
 | Testing | JUnit 5, Mockito, Spring MockMvc, `MockRestServiceServer` |
 | Build Tool | Maven (with included Maven Wrapper `mvnw` / `mvnw.cmd`) |
 
@@ -97,9 +97,9 @@ $env:GEMINI_API_KEY="your-gemini-api-key-here"
 export GEMINI_API_KEY="your-gemini-api-key-here"
 ```
 
-*(Optional)* Override the default Gemini model (`gemini-3.8-flash`) if needed:
+*(Optional)* Override the default Gemini model (`gemini-3.5-flash-lite`) if needed:
 ```powershell
-$env:GEMINI_MODEL="gemini-3.5-flash-lite"
+$env:GEMINI_MODEL="gemini-3.8-flash"
 ```
 
 ### 3. Run Tests
@@ -191,6 +191,9 @@ Returns `{ "status": "UP" }`.
 ---
 
 ## Screenshots
+
+### Live AI Code Review Analysis (`gemini-3.5-flash-lite`)
+![AI Code Review Assistant Live Review](docs/screenshots/app-live-review.png)
 
 ### Code Editor & Example Loaded
 ![AI Code Review Assistant Editor](docs/screenshots/app-editor-loaded.png)

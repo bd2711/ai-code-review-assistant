@@ -15,7 +15,7 @@ public record GeminiProperties(
 ) {
     public GeminiProperties {
         if (model == null || model.isBlank()) {
-            model = "gemini-3.8-flash";
+            model = "gemini-3.5-flash-lite";
         }
         if (baseUrl == null || baseUrl.isBlank()) {
             baseUrl = "https://generativelanguage.googleapis.com/v1beta";

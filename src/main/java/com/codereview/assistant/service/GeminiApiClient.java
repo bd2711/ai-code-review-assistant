@@ -17,6 +17,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 import java.net.SocketTimeoutException;
 import java.util.List;
@@ -121,6 +122,20 @@ public class GeminiApiClient {
             }
             throw new AiServiceException(
                     "Unable to reach the Gemini API service.",
+                    HttpStatus.BAD_GATEWAY,
+                    ex
+            );
+        } catch (RestClientException ex) {
+            log.warn("Gemini API RestClient error: {}", ex.getMessage());
+            if (hasTimeoutCause(ex)) {
+                throw new AiServiceException(
+                        "Gemini API request timed out. Please try again with a smaller snippet or later.",
+                        HttpStatus.GATEWAY_TIMEOUT,
+                        ex
+                );
+            }
+            throw new AiServiceException(
+                    "Failed to communicate with the Gemini API service.",
                     HttpStatus.BAD_GATEWAY,
                     ex
             );

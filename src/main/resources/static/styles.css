@@ -114,7 +114,7 @@ body {
 /* Main Grid */
 .main-grid {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 20px;
     padding-top: 20px;
     padding-bottom: 36px;
@@ -129,6 +129,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    min-width: 0;
 }
 
 .panel-header {
@@ -340,6 +341,7 @@ body {
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px 16px;
+    min-width: 0;
 }
 
 .result-card h3 {
