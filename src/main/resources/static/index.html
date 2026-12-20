@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Review Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-badge" aria-hidden="true">{ }</span>
+                <div>
+                    <h1>AI Code Review Assistant</h1>
+                    <p class="subtitle">Submit Java source code for structured bug detection, complexity analysis, and JUnit 5 test suggestions powered by Google Gemini.</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="tech-pill">Java 17 &middot; Spring Boot 3 &middot; Gemini API</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <!-- Left Panel: Code Editor -->
+        <section class="panel editor-panel" aria-labelledby="editor-heading">
+            <div class="panel-header">
+                <div>
+                    <h2 id="editor-heading">Java Source Code</h2>
+                    <p class="panel-hint">Paste a method or class (10 &ndash; 15,000 characters). Submitted code is never executed.</p>
+                </div>
+                <span id="char-count" class="char-count">0 / 15,000 chars</span>
+            </div>
+
+            <div class="toolbar">
+                <button type="button" id="load-example-btn" class="btn btn-secondary">Load Example</button>
+                <button type="button" id="clear-btn" class="btn btn-ghost">Clear Code</button>
+            </div>
+
+            <label for="code-input" class="sr-only">Java source code input</label>
+            <textarea
+                id="code-input"
+                class="code-editor"
+                spellcheck="false"
+                placeholder="public class Solution {&#10;    public int findMax(int[] nums) {&#10;        // Paste your Java code here or click 'Load Example'...&#10;    }&#10;}"
+            ></textarea>
+
+            <div id="error-banner" class="alert alert-error hidden" role="alert"></div>
+
+            <div class="editor-footer">
+                <span class="security-note">API key stays on the backend via <code>GEMINI_API_KEY</code>.</span>
+                <button type="button" id="review-btn" class="btn btn-primary">
+                    <span id="review-btn-text">Review Code</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Right Panel: Structured Review Results -->
+        <section class="panel results-panel" aria-labelledby="results-heading">
+            <div class="panel-header">
+                <div>
+                    <h2 id="results-heading">Review Analysis</h2>
+                    <p class="panel-hint">Structured findings, complexity estimates, and test suggestions.</p>
+                </div>
+                <span id="model-badge" class="model-badge hidden"></span>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-box hidden" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <p class="state-title">Analysing Java code with Gemini...</p>
+                <p class="state-desc">Checking logic, edge cases, Big-O complexity, and generating JUnit 5 tests.</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="state-box">
+                <p class="state-title">Ready for Review</p>
+                <p class="state-desc">Paste your Java code on the left or click <strong>Load Example</strong>, then select <strong>Review Code</strong> to run an AI analysis.</p>
+            </div>
+
+            <!-- Results Container -->
+            <div id="results-content" class="results-content hidden">
+                <div id="disclaimer-banner" class="alert alert-info"></div>
+
+                <!-- Summary -->
+                <div class="result-card">
+                    <h3>Code Summary</h3>
+                    <p id="summary-text" class="body-text"></p>
+                </div>
+
+                <!-- Identified Issues / Bugs -->
+                <div class="result-card">
+                    <div class="card-title-row">
+                        <h3>Identified Issues &amp; Bugs</h3>
+                        <span id="issues-count" class="count-pill">0</span>
+                    </div>
+                    <div id="issues-list" class="issues-list"></div>
+                </div>
+
+                <!-- Complexity -->
+                <div class="complexity-grid">
+                    <div class="result-card">
+                        <h3>Estimated Time Complexity</h3>
+                        <p id="time-complexity-text" class="complexity-value"></p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Estimated Space Complexity</h3>
+                        <p id="space-complexity-text" class="complexity-value"></p>
+                    </div>
+                </div>
+
+                <!-- Missing Edge Cases -->
+                <div class="result-card">
+                    <h3>Missing Edge Cases</h3>
+                    <ul id="edge-cases-list" class="bullet-list"></ul>
+                </div>
+
+                <!-- Recommended Improvements -->
+                <div class="result-card">
+                    <h3>Recommended Improvements</h3>
+                    <ul id="improvements-list" class="bullet-list"></ul>
+                </div>
+
+                <!-- Suggested Corrected Code -->
+                <div class="result-card">
+                    <div class="card-title-row">
+                        <h3>Suggested Corrected Code</h3>
+                        <button type="button" id="copy-corrected-btn" class="btn btn-copy">Copy Code</button>
+                    </div>
+                    <pre class="code-block"><code id="corrected-code-block"></code></pre>
+                </div>
+
+                <!-- Suggested JUnit Tests -->
+                <div class="result-card">
+                    <div class="card-title-row">
+                        <h3>Suggested JUnit 5 Tests</h3>
+                        <button type="button" id="copy-tests-btn" class="btn btn-copy">Copy JUnit Tests</button>
+                    </div>
+                    <div id="junit-tests-list" class="tests-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
